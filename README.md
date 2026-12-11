@@ -6,7 +6,13 @@ Render Mermaid code blocks to inline SVG with [Pele](https://github.com/obsidian
 
 ## Usage
 
-Requires Node.js 24 or later. To run the example from this checkout, run `pnpm install` and `pnpm build` with pnpm 12. Save the example as a `.js` file in this directory and run it with `node`.
+Requires Node.js 24 or later. Install the packages used in the example.
+
+```sh
+pnpm add rehype-pele rehype-stringify remark-parse remark-rehype unified
+```
+
+Save the example as `example.mjs` and run it with `node example.mjs`.
 
 ```js
 import rehypePele from "rehype-pele";
