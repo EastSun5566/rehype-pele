@@ -1,0 +1,40 @@
+{
+  "name": "rehype-pele",
+  "version": "0.1.0",
+  "description": "Render Mermaid code blocks to inline SVG with Pele and rehype",
+  "type": "module",
+  "exports": {
+    "types": "./dist/index.d.ts",
+    "default": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "build": "tsc",
+    "lint": "oxlint src test",
+    "test": "node --test",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@types/hast": "^3.0.0",
+    "hast-util-from-html": "^2.0.0",
+    "hast-util-to-string": "^3.0.1",
+    "pele": "^1.13.0",
+    "unified": "^11.0.0",
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "oxlint": "^1.97.0",
+    "rehype": "^13.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.0.0",
+    "typescript": "^7.0.2"
+  }
+}
