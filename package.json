@@ -36,5 +36,12 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.0.0",
     "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EastSun5566/rehype-pele.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
