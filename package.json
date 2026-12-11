@@ -1,6 +1,6 @@
 {
   "name": "rehype-pele",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Render Mermaid code blocks to inline SVG with Pele and rehype",
   "license": "MIT",
   "type": "module",
