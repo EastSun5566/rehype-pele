@@ -3,12 +3,6 @@ name: Publish to npm
 on:
   push:
     tags: ['v*']
-  workflow_dispatch:
-    inputs:
-      dry_run:
-        description: Validate the package without publishing
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -16,7 +10,6 @@ permissions:
 
 jobs:
   publish:
-    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -26,7 +19,6 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - name: Check tag matches package version
-        if: github.event_name == 'push'
         run: |
           version=$(node -p 'require("./package.json").version')
           if [ "$GITHUB_REF_NAME" != "v$version" ]; then
@@ -37,7 +29,4 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm test
-      - run: npm publish --dry-run
-        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
       - run: npm publish
-        if: github.event_name == 'push' || inputs.dry_run == false
