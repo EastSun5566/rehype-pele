@@ -1,5 +1,7 @@
 # rehype-pele
 
+[![npm version](https://img.shields.io/npm/v/rehype-pele)](https://www.npmjs.com/package/rehype-pele)
+
 Render Mermaid code blocks to inline SVG with [Pele](https://github.com/obsidianmd/pele) and [rehype](https://github.com/rehypejs/rehype).
 
 ## Usage
@@ -26,10 +28,3 @@ console.log(String(file));
 ```
 
 The plugin replaces `<pre class="mermaid">` and `<pre><code class="language-mermaid">` blocks with `<svg>` elements. It runs synchronously in Node.js and needs no browser. If Pele rejects a diagram, the plugin keeps the original code block and adds a warning to `file.messages`.
-
-## Development
-
-```sh
-pnpm lint
-pnpm test
-```
